@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
 <style>
-:root{--rose:#A5566E;--rose-d:#7A3347;--wine:#8E4358;--gold:#C79A5B;--gold-l:#F6DFB0;--ivory:#F8EFEA;--blush:#EBD0CE;--char:#3A2A30;--green:#2E9E5B;--red:#D64545;--muted:#7C666C;--line:#DDBFBE}
+:root{--rose:#26396B;--rose-d:#15213F;--wine:#16224A;--gold:#C8A24A;--gold-l:#F1DFA8;--ivory:#FAF6EC;--blush:#EFE6D0;--char:#1E2433;--green:#2E9E5B;--red:#D64545;--muted:#6B6F7D;--line:#E2D8BE}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:110px}
 body{font-family:Poppins,sans-serif;background:var(--ivory);color:var(--char);line-height:1.6}
@@ -27,11 +27,11 @@ img{max-width:100%}
 @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* header */
-header{background:var(--wine);position:sticky;top:0;z-index:50;box-shadow:0 4px 18px rgba(80,30,46,.25)}
+header{background:var(--wine);position:sticky;top:0;z-index:50;box-shadow:0 4px 18px rgba(10,16,35,.3)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
 .logo{color:#fff;font-size:1.6rem;font-weight:700;letter-spacing:3px;display:flex;align-items:center;gap:10px}
 .logo img{height:46px;width:auto;display:block}
-.menu{display:flex;gap:26px;font-size:.9rem;color:#F6E6E6}
+.menu{display:flex;gap:26px;font-size:.9rem;color:#E9EDF7}
 .menu a:hover{color:var(--gold-l)}
 .nav-links{display:flex;gap:10px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 24px;border-radius:40px;font:500 .9rem Poppins,sans-serif;border:none;cursor:pointer;transition:.25s}
@@ -42,295 +42,20 @@ header{background:var(--wine);position:sticky;top:0;z-index:50;box-shadow:0 4px 
 .btn-ghost{border:1px solid rgba(255,255,255,.7);color:#fff;background:transparent}
 .btn-ghost:hover{background:#fff;color:var(--rose-d)}
 header .btn-ghost{border-color:var(--gold-l);color:var(--gold-l)}
-header .btn-ghost:hover{background:var(--gold-l);color:#5E2536}
-header .btn-light{background:var(--gold-l);color:#5E2536}
+header .btn-ghost:hover{background:var(--gold-l);color:#15213F}
+header .btn-light{background:var(--gold-l);color:#15213F}
 .btn-wa{background:#25D366;color:#fff;width:100%;font-size:1rem;padding:14px}
 .btn-wa:hover{background:#1ebe5a}
 
 /* hero */
-.hero{background:radial-gradient(circle at 88% 12%,rgba(199,154,91,.4),transparent 45%),radial-gradient(circle at 5% 95%,rgba(255,255,255,.15),transparent 40%),linear-gradient(135deg,#C98B9B,#A5566E 60%,#8E4358);color:#fff;padding:90px 0 130px}
+.hero{background:radial-gradient(circle at 88% 12%,rgba(200,162,74,.35),transparent 45%),radial-gradient(circle at 5% 95%,rgba(255,255,255,.15),transparent 40%),linear-gradient(135deg,#2C4380,#1B2A52 60%,#111B38);color:#fff;padding:90px 0 130px}
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
 .hero small.eyebrow{color:var(--gold-l);letter-spacing:4px;text-transform:uppercase;font-size:.78rem;font-weight:500}
 .hero h1{font-size:clamp(2.3rem,5vw,3.9rem);margin:14px 0 16px;line-height:1.15}
-.hero p.lead{max-width:520px;color:#FBEDEE;font-weight:300;margin-bottom:28px}
+.hero p.lead{max-width:520px;color:#E9EDF7;font-weight:300;margin-bottom:28px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
 .pills{display:flex;flex-wrap:wrap;gap:10px}
 .pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:7px 16px;border-radius:30px;font-size:.82rem}
-.finder{background:#fff;color:var(--char);border-radius:22px;padding:28px;box-shadow:0 20px 50px rgba(60,20,36,.28)}
+.finder{background:#fff;color:var(--char);border-radius:22px;padding:28px;box-shadow:0 20px 50px rgba(10,16,35,.35)}
 .finder h3{color:var(--rose-d);font-size:1.4rem;margin-bottom:4px}
-.finder p{color:var(--muted);font-size:.85rem;margin-bottom:16px}
-.finder label{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:12px 0 4px}
-.finder select,.finder input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);font:400 .95rem Poppins,sans-serif;background:#fff;color:var(--char);outline:none}
-.finder select:focus,.finder input:focus{border-color:var(--gold)}
-.finder .btn{width:100%;margin-top:18px}
-
-/* trust strip */
-.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin:-62px auto 0;position:relative}
-.trust div{background:#fff;border-radius:16px;padding:22px 20px;box-shadow:0 10px 30px rgba(110,67,80,.12);display:flex;gap:14px;align-items:flex-start}
-.trust i{font-style:normal;font-size:1.6rem;line-height:1}
-.trust b{display:block;color:var(--rose-d);font-family:'Playfair Display',serif;font-size:1.05rem}
-.trust span{color:var(--muted);font-size:.84rem}
-
-section{padding:76px 0}
-.sec-title{text-align:center;margin-bottom:34px}
-.sec-title small{color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-size:.75rem;font-weight:500}
-.sec-title h2{font-size:2.3rem;color:var(--rose-d);line-height:1.2;margin-top:4px}
-.sec-title p{color:var(--muted);max-width:560px;margin:8px auto 0}
-
-/* occasions */
-.occ{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
-.occ button{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 14px;cursor:pointer;transition:.25s;font-family:inherit}
-.occ button:hover{background:var(--rose);border-color:var(--rose);transform:translateY(-4px)}
-.occ button:hover *{color:#fff}
-.occ h3{color:var(--rose-d);font-size:1.15rem}
-.occ span{color:var(--muted);font-size:.8rem}
-
-/* collection */
-.toolbar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:14px}
-.filters{display:flex;flex-wrap:wrap;gap:8px}
-.chip{padding:8px 18px;border-radius:30px;border:1px solid var(--line);background:#fff;cursor:pointer;font:400 .85rem Poppins,sans-serif;color:var(--char);transition:.2s}
-.chip.active,.chip:hover{background:var(--rose);color:#fff;border-color:var(--rose)}
-.tools{display:flex;flex-wrap:wrap;gap:10px}
-.tools input,.tools select{padding:10px 16px;border-radius:30px;border:1px solid var(--line);font:400 .88rem Poppins,sans-serif;background:#fff;color:var(--char);outline:none}
-.tools input:focus,.tools select:focus{border-color:var(--gold)}
-.status{color:var(--muted);font-size:.85rem;margin-bottom:20px;min-height:22px}
-.status b{color:var(--rose-d)}
-.status button{border:none;background:none;color:var(--rose);cursor:pointer;text-decoration:underline;font:inherit;margin-left:8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:26px}
-.card{background:#fff;border-radius:18px;overflow:hidden;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.05);transition:.3s}
-.card:hover{transform:translateY(-6px);box-shadow:0 14px 34px rgba(110,67,80,.17)}
-.thumb{position:relative;aspect-ratio:3/4;background:var(--blush)}
-.thumb img{width:100%;height:100%;object-fit:cover}
-.ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--gold);background:linear-gradient(160deg,#F3E0DD,#E5C3C2)}
-.ph svg{width:70px}
-.ph span{font-size:.8rem;color:var(--muted)}
-.badge{position:absolute;top:12px;left:12px;padding:4px 12px;border-radius:20px;font-size:.72rem;font-weight:500;color:#fff}
-.badge.yes{background:var(--green)}.badge.no{background:var(--red)}
-.tag360{position:absolute;top:12px;right:12px;background:var(--rose-d);color:#fff;padding:4px 10px;border-radius:20px;font-size:.72rem;font-weight:600}
-.info{padding:18px 20px 22px}
-.info small{color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-size:.7rem}
-.info h3{font-size:1.15rem;margin:4px 0 8px;color:var(--char)}
-.price{color:var(--rose-d);font-weight:600}
-.price span{color:var(--muted);font-weight:300;font-size:.85rem}
-.msg{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px}
-
-/* how it works */
-.how{background:var(--blush)}
-.how-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
-.how-step{background:#fff;border-radius:18px;padding:30px 24px;text-align:center;box-shadow:0 8px 24px rgba(110,67,80,.08)}
-.how-step b{display:inline-grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--rose);color:#fff;font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:12px}
-.how-step h3{color:var(--rose-d);margin-bottom:6px}
-.how-step p{color:var(--muted);font-size:.9rem}
-
-/* why */
-.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
-.why-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px}
-.why-card i{font-style:normal;font-size:1.8rem}
-.why-card h3{color:var(--rose-d);margin:10px 0 6px}
-.why-card p{color:var(--muted);font-size:.9rem}
-
-/* cta band */
-.band{background:linear-gradient(135deg,var(--rose),var(--wine));color:#fff;text-align:center;padding:64px 0}
-.band h2{font-size:2.2rem;margin-bottom:8px}
-.band p{color:#FBEDEE;margin-bottom:24px}
-.band .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-
-/* faq */
-.faq{max-width:800px;margin:auto}
-.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;padding:0 22px}
-.faq summary{cursor:pointer;padding:18px 0;font-weight:500;color:var(--rose-d);list-style:none;display:flex;justify-content:space-between;gap:12px}
-.faq summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--gold)}
-.faq details[open] summary::after{content:"–"}
-.faq summary::-webkit-details-marker{display:none}
-.faq p{color:var(--muted);padding-bottom:18px;font-size:.92rem}
-
-/* map */
-.map-box{border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(110,67,80,.14);border:1px solid var(--line);background:#fff}
-.map-box iframe{display:block;width:100%;height:420px;border:0}
-.map-bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:16px 22px}
-.map-bar p{color:var(--muted);font-size:.9rem}
-
-/* footer */
-footer{background:var(--wine);color:#F6E6E6;padding:54px 0 24px;font-size:.9rem}
-.f-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:30px;margin-bottom:30px}
-footer h4{color:var(--gold-l);font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:10px}
-footer a:hover{color:var(--gold-l)}
-footer li{list-style:none;margin-bottom:4px}
-.copy{text-align:center;border-top:1px solid rgba(255,255,255,.2);padding-top:20px;color:#E8CFD3;font-size:.8rem}
-
-/* floating buttons */
-.fab{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;flex-direction:column;gap:12px;align-items:flex-end}
-.fab a{width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.28);transition:.25s}
-.fab a:hover{transform:scale(1.08)}
-.fab svg{width:30px;height:30px;fill:#fff}
-
-/* modal */
-.modal{position:fixed;inset:0;background:rgba(58,42,48,.62);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
-.modal.open{display:flex}
-.sheet{background:var(--ivory);border-radius:22px;max-width:1050px;width:100%;max-height:92vh;overflow:auto;position:relative}
-.close{position:absolute;top:14px;right:16px;width:40px;height:40px;border-radius:50%;border:none;background:#fff;font-size:1.5rem;cursor:pointer;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-.m-grid{display:grid;grid-template-columns:1fr 1fr}
-.viewer{background:linear-gradient(160deg,#F3E0DD,#E5C3C2);min-height:520px;position:relative;display:flex;align-items:center;justify-content:center}
-.viewer model-viewer,.viewer img{width:100%;height:100%;min-height:520px;object-fit:cover}
-.hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(110,67,80,.88);color:#fff;padding:6px 14px;border-radius:20px;font-size:.78rem;white-space:nowrap}
-.details{padding:36px 32px}
-.details small{color:var(--gold);letter-spacing:2px;text-transform:uppercase;font-size:.75rem}
-.details h2{color:var(--rose-d);font-size:1.9rem;line-height:1.2;margin:6px 0 10px}
-.details .desc{color:var(--muted);margin-bottom:18px}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
-.facts div{background:#fff;border-radius:12px;padding:10px;text-align:center}
-.facts span{display:block;font-size:.7rem;color:var(--muted);text-transform:uppercase}
-.facts b{color:var(--rose-d)}
-.cal{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px}
-.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.cal-head button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:1.1rem}
-.cal-head button:disabled{opacity:.3;cursor:default}
-.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
-.dow{text-align:center;font-size:.72rem;color:var(--muted);padding-bottom:4px}
-.day{aspect-ratio:1;border:none;border-radius:8px;font:500 .85rem Poppins,sans-serif;color:#fff;cursor:pointer}
-.day.free{background:var(--green)}
-.day.free:hover{filter:brightness(1.12)}
-.day.booked{background:var(--red);cursor:not-allowed}
-.day.past{background:#EAD9D6;color:#B9AEAA;cursor:default}
-.day.sel{outline:3px solid var(--gold);outline-offset:1px}
-.legend{display:flex;gap:16px;font-size:.8rem;color:var(--muted);margin-bottom:16px}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.picked{font-size:.9rem;margin-bottom:12px;color:var(--char)}
-
-@media(max-width:900px){
-  .menu{display:none}
-  .hero-grid{grid-template-columns:1fr}
-  .hero{padding:60px 0 120px}
-}
-@media(max-width:860px){
-  .m-grid{grid-template-columns:1fr}
-  .viewer,.viewer model-viewer,.viewer img{min-height:380px}
-  .nav-links .btn-ghost{display:none}
-  .details{padding:26px 20px}
-  .map-box iframe{height:320px}
-  .tools,.tools input,.tools select{width:100%}
-}
-</style>
-</head>
-<body>
-
-<div class="ticker"><div class="ticker-track" id="tickerTrack"></div></div>
-
-<header>
-  <div class="wrap nav">
-    <a href="#" class="logo" id="logo">LUSHBYRNF</a>
-    <nav class="menu">
-      <a href="#collection">Collection</a>
-      <a href="#how">How It Works</a>
-      <a href="#why">Why Us</a>
-      <a href="#faq">FAQ</a>
-      <a href="#visit">Visit Us</a>
-    </nav>
-    <div class="nav-links">
-      <a class="btn btn-ghost" id="callBtn" href="#">Call Us</a>
-      <a class="btn btn-light" id="waTop" href="#" target="_blank" rel="noopener">WhatsApp</a>
-    </div>
-  </div>
-</header>
-
-<section class="hero" style="padding-bottom:130px">
-  <div class="wrap hero-grid">
-    <div>
-      <small class="eyebrow">Designer Dress Rental · DHA Lahore</small>
-      <h1>Wear the Dream,<br>Return the Worry</h1>
-      <p class="lead">Rent stunning bridal, walima, mehndi and formal outfits for a fraction of the retail price. See live availability and book your date in seconds.</p>
-      <div class="hero-cta">
-        <a href="#collection" class="btn btn-light">Browse Collection</a>
-        <a href="#" id="waHero" class="btn btn-ghost" target="_blank" rel="noopener">Chat on WhatsApp</a>
-      </div>
-      <div class="pills"><span class="pill">✓ Live availability calendar</span><span class="pill">✓ Book in 1 tap</span><span class="pill">✓ Studio in DHA Phase 9</span></div>
-    </div>
-    <div class="finder">
-      <h3>Find Your Outfit</h3>
-      <p>Pick your event and date, and we'll show only the dresses that are free.</p>
-      <label for="fOcc">Occasion</label>
-      <select id="fOcc"><option value="All">All occasions</option></select>
-      <label for="fDate">Event date</label>
-      <input type="date" id="fDate">
-      <button class="btn btn-primary" id="fGo">Show Available Dresses</button>
-    </div>
-  </div>
-</section>
-
-<div class="wrap">
-  <div class="trust">
-    <div><i>📅</i><p><b>Live Availability</b><span>Green and red calendar on every dress</span></p></div>
-    <div><i>💬</i><p><b>Instant Booking</b><span>Confirm your date on WhatsApp</span></p></div>
-    <div><i>👗</i><p><b>Designer Outfits</b><span>Bridal, walima, mehndi and more</span></p></div>
-    <div><i>📍</i><p><b>DHA Phase 9 Studio</b><span>Visit us and try on in person</span></p></div>
-  </div>
-</div>
-
-<section id="occasions" style="padding-bottom:20px">
-  <div class="wrap">
-    <div class="sec-title"><small>Shop by Occasion</small><h2>For Every Celebration</h2></div>
-    <div class="occ" id="occ"></div>
-  </div>
-</section>
-
-<section id="collection">
-  <div class="wrap">
-    <div class="sec-title"><small>The Collection</small><h2>Our Dresses</h2><p>Hand-picked outfits for every occasion. Tap any dress to see its dates and price.</p></div>
-    <div class="toolbar">
-      <div class="filters" id="filters"></div>
-      <div class="tools">
-        <input id="search" placeholder="Search dresses, colours...">
-        <select id="sort">
-          <option value="">Sort: Featured</option>
-          <option value="low">Price: Low to High</option>
-          <option value="high">Price: High to Low</option>
-        </select>
-      </div>
-    </div>
-    <div class="status" id="status"></div>
-    <div class="grid" id="grid"><p class="msg">Loading collection...</p></div>
-  </div>
-</section>
-
-<section class="how" id="how">
-  <div class="wrap">
-    <div class="sec-title"><small>Simple Process</small><h2>How It Works</h2></div>
-    <div class="how-grid">
-      <div class="how-step"><b>1</b><h3>Choose</h3><p>Browse the collection and pick your favourite outfit.</p></div>
-      <div class="how-step"><b>2</b><h3>Check Dates</h3><p>Green days are free, red days are already booked.</p></div>
-      <div class="how-step"><b>3</b><h3>Book on WhatsApp</h3><p>Send your chosen date to us with one tap.</p></div>
-      <div class="how-step"><b>4</b><h3>Wear and Return</h3><p>Enjoy your event, then return the outfit. No cleaning worries.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="why">
-  <div class="wrap">
-    <div class="sec-title"><small>Why Choose Us</small><h2>The LUSHBYRNF Difference</h2></div>
-    <div class="why-grid">
-      <div class="why-card"><i>💎</i><h3>Luxury for Less</h3><p>Wear designer-level outfits for a fraction of what buying costs.</p></div>
-      <div class="why-card"><i>🗓️</i><h3>No Double Bookings</h3><p>Our live calendar shows exactly which days each dress is free.</p></div>
-      <div class="why-card"><i>✨</i><h3>Fresh and Ready</h3><p>Every outfit is prepared and ready for your big day.</p></div>
-      <div class="why-card"><i>🤝</i><h3>Personal Service</h3><p>Chat with us directly on WhatsApp or visit our studio in DHA.</p></div>
-    </div>
-  </div>
-</section>
-
-<div class="band">
-  <div class="wrap">
-    <h2>Ready to Find Your Dress?</h2>
-    <p>Message us your event date and we'll help you pick the perfect outfit.</p>
-    <div class="row">
-      <a href="#" id="waBand" class="btn btn-light" target="_blank" rel="noopener">Message on WhatsApp</a>
-      <a href="#" id="instaBand" class="btn btn-ghost" target="_blank" rel="noopener">Follow on Instagram</a>
-    </div>
-  </div>
-</div>
-
-<section id="faq">
-  <div class="wrap">
-    <div class="sec-title"><small>Questions</small><h2>Frequently Asked</h2></div>
-    <div class="faq">
-      <details><summary>How do I book a dress?</summary><p>Open any dress, pick a green date on its calendar and tap "Book on WhatsApp". Your message is pre-filled, so just press send.</p></details>
-      <details><summary>How do I know if a dress is free on my date?</summary><p>Every dress has a live calendar. Green days are available and red days are booked. You can also use "Find Your Outfit" at the top to see only the dresses free on your event date.</p></details>
-      <details><summary>What is the deposit?</summary><p>The deposit for each dress is shown on its page, next to the daily rental
+.finder p{color:var(--muted);font-size:.85
