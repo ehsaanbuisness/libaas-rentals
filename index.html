@@ -332,6 +332,7 @@ const CONFIG = {
   whatsapp: "923257994322",
   phone: "+92 325 7994322",
   address: "510-C, DHA Phase 9 Town, Lahore",
+    mapQuery: "31.439544, 74.434867",
   hours: "Monday to Saturday: 9am to 10pm<br>Sunday: 12pm to 8pm",
   instagram: "https://www.instagram.com/lushbyrnf/"
 };
@@ -534,8 +535,8 @@ if (CONFIG.heroImage) {
 }
 const hello = wa("Assalam o Alaikum! I would like to know more about your dress rentals.");
 ["waTop", "waFab"].forEach(id => $(id).href = hello);
-$("map").src = "https://www.google.com/maps?q=" + encodeURIComponent(CONFIG.address) + "&output=embed";
-$("dirBtn").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.address);
+$("map").src = "https://www.google.com/maps?q=" + encodeURIComponent(CONFIG.mapQuery || CONFIG.address) + "&z=17&output=embed";
+$("dirBtn").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.mapQuery || CONFIG.address);
 $("mapAddr").textContent = CONFIG.address;
 $("insta").href = CONFIG.instagram;
 $("addr").innerHTML = esc(CONFIG.address);
