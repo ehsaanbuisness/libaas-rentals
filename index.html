@@ -20,7 +20,7 @@ img{max-width:100%}
 .wrap{max-width:1200px;margin:auto;padding:0 18px}
 
 /* ticker */
-.ticker{background:var(--rose-d);color:var(--gold-l);overflow:hidden;white-space:nowrap;font-size:.78rem;padding:7px 0}
+.ticker{background:var(--rose-d);color:var(--gold-l);overflow:hidden;white-space:nowrap;font-size:.78rem;padding:7px 0;min-height:32px}
 .ticker-track{display:inline-flex;animation:scroll 40s linear infinite}
 .ticker:hover .ticker-track{animation-play-state:paused}
 .ticker span{padding:0 30px}
@@ -64,7 +64,6 @@ section{padding:56px 0}
 .sec-title{text-align:center;margin-bottom:22px}
 .sec-title small{color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-size:.7rem;font-weight:500}
 .sec-title h2{font-size:1.9rem;color:var(--rose-d);line-height:1.2;margin-top:2px}
-.sec-title p{color:var(--muted);max-width:520px;margin:6px auto 0;font-size:.9rem}
 
 /* collection */
 .filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px;scrollbar-width:none}
@@ -129,7 +128,6 @@ footer{background:var(--wine);color:#F3ECE0;padding:40px 0 20px;font-size:.86rem
 .f-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:22px;margin-bottom:22px}
 footer h4{color:var(--gold-l);font-family:'Playfair Display',serif;font-size:1.05rem;margin-bottom:8px}
 footer a:hover{color:var(--gold-l)}
-footer li{list-style:none;margin-bottom:3px}
 .copy{text-align:center;border-top:1px solid rgba(255,255,255,.2);padding-top:16px;color:#CDBFAE;font-size:.78rem}
 
 /* floating whatsapp */
@@ -207,7 +205,7 @@ footer li{list-style:none;margin-bottom:3px}
 </head>
 <body>
 
-<div class="ticker"><div class="ticker-track" id="tickerTrack"></div></div>
+<div class="ticker"><div class="ticker-track" id="tickerTrack"><span>📍 510-C, DHA Phase 9 Town, Lahore</span><span>📞 +92 325 7994322</span><span>🕘 Mon–Sat: 9am to 10pm · Sun: 12pm to 8pm</span><span>📍 510-C, DHA Phase 9 Town, Lahore</span><span>📞 +92 325 7994322</span><span>🕘 Mon–Sat: 9am to 10pm · Sun: 12pm to 8pm</span></div></div>
 
 <header>
   <div class="wrap nav">
@@ -218,7 +216,7 @@ footer li{list-style:none;margin-bottom:3px}
       <a href="#faq">FAQ</a>
       <a href="#visit">Visit Us</a>
     </nav>
-    <a class="btn btn-gold nav-wa" id="waTop" href="#" target="_blank" rel="noopener">Book on WhatsApp</a>
+    <a class="btn btn-gold nav-wa" id="waTop" href="https://wa.me/923257994322" target="_blank" rel="noopener">Book on WhatsApp</a>
   </div>
 </header>
 
@@ -326,8 +324,8 @@ footer li{list-style:none;margin-bottom:3px}
 
 <script>
 /* ===== EDIT THESE DETAILS ===== */
-const CONFIG = {
-    sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTA1V9TRLkmFiEtTU3bP-X-oK6eMtoljadYZ_hLB1ryjyy8hJyc3fWJcqB3DFS4hqKQO6lP7VLtUE7z/pub?gid=0&single=true&output=csv",
+var CONFIG = {
+  sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTA1V9TRLkmFiEtTU3bP-X-oK6eMtoljadYZ_hLB1ryjyy8hJyc3fWJcqB3DFS4hqKQO6lP7VLtUE7z/pub?gid=0&single=true&output=csv",
   brand: "LUSH BY R&F",
   logoImage: "logo.jpg",
   heroImage: "hero.jpg",
@@ -340,19 +338,65 @@ const CONFIG = {
 };
 /* ============================== */
 
-const PAGE = 8;
-let dresses = [], activeCat = "All", query = "", sortBy = "", filterDate = "", limit = PAGE, cur = null, calMonth = null, selDate = null;
-const $ = id => document.getElementById(id);
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const num = v => Number(String(v).replace(/[^\d.]/g, "")) || 0;
-const fmt = v => num(v).toLocaleString("en-PK");
-const key = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-const wa = msg => "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg);
+var PAGE = 8;
+var dresses = [], activeCat = "All", query = "", sortBy = "", filterDate = "", limit = PAGE, cur = null, calMonth = null, selDate = null;
+function $(id) { return document.getElementById(id); }
+function safe(fn) { try { fn(); } catch (e) { console.error(e); } }
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function num(v) { return Number(String(v).replace(/[^\d.]/g, "")) || 0; }
+function fmt(v) { return num(v).toLocaleString("en-PK"); }
+function key(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function wa(msg) { return "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg); }
 
+/* ---------- page details first, so the top bar and links always work ---------- */
+safe(function () {
+  var items = [
+    "📍 " + esc(CONFIG.address),
+    "📞 " + esc(CONFIG.phone),
+    "💬 WhatsApp: " + esc(CONFIG.phone),
+    "🕘 " + CONFIG.hours.replace(/<br>/g, " · ")
+  ];
+  var html = items.map(function (t) { return "<span>" + t + "</span>"; }).join("");
+  $("tickerTrack").innerHTML = html + html + html + html;
+});
+safe(function () {
+  if (CONFIG.logoImage) $("logo").innerHTML = '<img src="' + esc(CONFIG.logoImage) + '" alt="' + esc(CONFIG.brand) + '" onerror="this.remove()"><span>' + esc(CONFIG.brand) + "</span>";
+});
+safe(function () {
+  if (!CONFIG.heroImage) return;
+  var im = new Image();
+  im.onload = function () {
+    var h = $("hero");
+    h.style.backgroundImage = 'linear-gradient(rgba(34,26,24,.6),rgba(34,26,24,.85)),url("' + CONFIG.heroImage + '")';
+    h.style.backgroundSize = "cover"; h.style.backgroundPosition = "center";
+    $("heroArt").style.display = "none";
+  };
+  im.src = CONFIG.heroImage;
+});
+safe(function () {
+  var hello = wa("Assalam o Alaikum! I would like to know more about your dress rentals.");
+  $("waTop").href = hello; $("waFab").href = hello;
+});
+safe(function () {
+  var q = encodeURIComponent(CONFIG.mapQuery || CONFIG.address);
+  $("map").src = "https://www.google.com/maps?q=" + q + "&z=17&output=embed";
+  $("dirBtn").href = "https://www.google.com/maps/search/?api=1&query=" + q;
+  $("mapAddr").textContent = CONFIG.address;
+});
+safe(function () {
+  $("insta").href = CONFIG.instagram;
+  $("addr").innerHTML = esc(CONFIG.address);
+  $("hours").innerHTML = CONFIG.hours;
+  $("contact").innerHTML = 'Phone / WhatsApp:<br><a href="tel:' + esc(CONFIG.phone.replace(/\s/g, "")) + '">' + esc(CONFIG.phone) + "</a>";
+  $("yr").textContent = new Date().getFullYear();
+  $("fDate").min = key(new Date());
+});
+
+/* ---------- data ---------- */
 function parseCSV(t) {
-  const rows = []; let row = [], f = "", q = false;
-  for (let i = 0; i < t.length; i++) {
-    const c = t[i];
+  var rows = [], row = [], f = "", q = false;
+  for (var i = 0; i < t.length; i++) {
+    var c = t[i];
     if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
     else if (c === '"') q = true;
     else if (c === ",") { row.push(f); f = ""; }
@@ -365,7 +409,7 @@ function parseCSV(t) {
 
 function parseDate(s) {
   s = (s || "").trim();
-  let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  var m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
   if (m) return new Date(+m[1], m[2] - 1, +m[3]);
   m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
   if (m) return +m[1] > 12 ? new Date(+m[3], m[2] - 1, +m[1]) : new Date(+m[3], m[1] - 1, +m[2]);
@@ -373,47 +417,59 @@ function parseDate(s) {
 }
 
 function bookedSet(str) {
-  const set = new Set();
-  (str || "").split(/[;\n]/).forEach(p => {
+  var set = new Set();
+  (str || "").split(/[;\n]/).forEach(function (p) {
     p = p.trim(); if (!p) return;
-    const [a, b] = p.split(/\s+to\s+/i);
-    const s = parseDate(a), e = b ? parseDate(b) : s;
+    var parts = p.split(/\s+to\s+/i);
+    var s = parseDate(parts[0]), e = parts[1] ? parseDate(parts[1]) : s;
     if (!s || !e) return;
-    for (let d = new Date(s); d <= e; d.setDate(d.getDate() + 1)) set.add(key(d));
+    for (var d = new Date(s); d <= e; d.setDate(d.getDate() + 1)) set.add(key(d));
   });
   return set;
 }
 
-async function load() {
-  try {
-    const r = await fetch(CONFIG.sheetCsvUrl + "&t=" + Date.now());
-    const rows = parseCSV(await r.text());
-    const head = rows.shift().map(h => h.trim().toLowerCase());
-    dresses = rows.filter(r => r.some(c => c.trim())).map(r => {
-      const o = {}; head.forEach((h, i) => o[h] = (r[i] || "").trim());
-      o.booked = bookedSet(o.booked_dates); return o;
+function load() {
+  var url = CONFIG.sheetCsvUrl + (CONFIG.sheetCsvUrl.indexOf("?") > -1 ? "&" : "?") + "t=" + Date.now();
+  fetch(url)
+    .then(function (r) {
+      if (!r.ok) throw new Error("Sheet link error " + r.status);
+      return r.text();
+    })
+    .then(function (text) {
+      var rows = parseCSV(text);
+      var head = rows.shift().map(function (h) { return h.trim().toLowerCase(); });
+      dresses = rows.filter(function (r) { return r.some(function (c) { return c.trim(); }); }).map(function (r) {
+        var o = {}; head.forEach(function (h, i) { o[h] = (r[i] || "").trim(); });
+        o.booked = bookedSet(o.booked_dates); return o;
+      });
+      buildCats(); buildStrip(); render();
+    })
+    .catch(function (e) {
+      console.error(e);
+      $("grid").innerHTML = '<p class="msg">Could not load the collection. Please refresh the page.<br><small>(' + esc(e.message) + ")</small></p>";
     });
-    buildCats(); buildStrip(); render();
-  } catch (e) {
-    $("grid").innerHTML = '<p class="msg">Could not load the collection. Please refresh the page.</p>';
-  }
 }
 
 function buildCats() {
-  const list = [...new Set(dresses.map(d => d.category).filter(Boolean))];
-  $("filters").innerHTML = ["All", ...list].map(c => `<button class="chip ${c === activeCat ? "active" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+  var list = [];
+  dresses.forEach(function (d) { if (d.category && list.indexOf(d.category) < 0) list.push(d.category); });
+  $("filters").innerHTML = ["All"].concat(list).map(function (c) {
+    return '<button class="chip ' + (c === activeCat ? "active" : "") + '" data-cat="' + esc(c) + '">' + esc(c) + "</button>";
+  }).join("");
 }
 
 function photo(d) {
   return d.image_url
-    ? `<img src="${esc(d.image_url)}" alt="${esc(d.name)}" loading="lazy">`
-    : `<div class="ph"><svg viewBox="0 0 64 64"><path d="M25 6h14l-3 10 9 11-4 4 9 27H14l9-27-4-4 9-11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Photo coming soon</span></div>`;
+    ? '<img src="' + esc(d.image_url) + '" alt="' + esc(d.name) + '" loading="lazy">'
+    : '<div class="ph"><svg viewBox="0 0 64 64"><path d="M25 6h14l-3 10 9 11-4 4 9 27H14l9-27-4-4 9-11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Photo coming soon</span></div>';
 }
 
 function buildStrip() {
-  const list = dresses.slice(0, 10);
+  var list = dresses.slice(0, 10);
   $("stripWrap").style.display = list.length ? "block" : "none";
-  $("strip").innerHTML = list.map(d => `<div class="sc" data-id="${esc(d.id)}"><div class="t">${photo(d)}</div><p>${esc(d.name)}</p></div>`).join("");
+  $("strip").innerHTML = list.map(function (d) {
+    return '<div class="sc" data-id="' + esc(d.id) + '"><div class="t">' + photo(d) + "</div><p>" + esc(d.name) + "</p></div>";
+  }).join("");
 }
 
 function niceDate(k) {
@@ -421,28 +477,29 @@ function niceDate(k) {
 }
 
 function render() {
-  const q = query.toLowerCase();
-  let list = dresses.filter(d => (activeCat === "All" || d.category === activeCat) &&
-    (!filterDate || !d.booked.has(filterDate)) &&
-    [d.name, d.color, d.category, d.description].join(" ").toLowerCase().includes(q));
-  if (sortBy === "low") list.sort((a, b) => num(a.price_per_day_pkr) - num(b.price_per_day_pkr));
-  if (sortBy === "high") list.sort((a, b) => num(b.price_per_day_pkr) - num(a.price_per_day_pkr));
-  const showDate = filterDate || key(new Date());
+  var q = query.toLowerCase();
+  var list = dresses.filter(function (d) {
+    return (activeCat === "All" || d.category === activeCat) &&
+      (!filterDate || !d.booked.has(filterDate)) &&
+      [d.name, d.color, d.category, d.description].join(" ").toLowerCase().indexOf(q) > -1;
+  });
+  if (sortBy === "low") list.sort(function (a, b) { return num(a.price_per_day_pkr) - num(b.price_per_day_pkr); });
+  if (sortBy === "high") list.sort(function (a, b) { return num(b.price_per_day_pkr) - num(a.price_per_day_pkr); });
+  var showDate = filterDate || key(new Date());
   $("status").innerHTML = filterDate
-    ? `<b>${list.length}</b> ${list.length === 1 ? "dress" : "dresses"} available on <b>${niceDate(filterDate)}</b><button id="clearDate">Clear</button>`
+    ? "<b>" + list.length + "</b> " + (list.length === 1 ? "dress" : "dresses") + " available on <b>" + niceDate(filterDate) + '</b><button id="clearDate">Clear</button>'
     : "";
-  $("grid").innerHTML = list.length ? list.slice(0, limit).map(d => {
-    const booked = d.booked.has(showDate);
-    const label = filterDate ? (booked ? "Not available" : "Available") : (booked ? "Not available today" : "Available today");
-    return `<article class="card" data-id="${esc(d.id)}">
-      <div class="thumb">${photo(d)}
-        <span class="badge ${booked ? "no" : "yes"}">${label}</span>
-        ${d.model_url ? '<span class="tag360">360°</span>' : ""}
-      </div>
-      <div class="info"><small>${esc(d.category)} · Size ${esc(d.size)}</small>
-        <h3>${esc(d.name)}</h3>
-        <p class="price">Rs ${fmt(d.price_per_day_pkr)} <span>/ day</span></p></div>
-    </article>`;
+  $("grid").innerHTML = list.length ? list.slice(0, limit).map(function (d) {
+    var booked = d.booked.has(showDate);
+    var label = filterDate ? (booked ? "Not available" : "Available") : (booked ? "Not available today" : "Available today");
+    return '<article class="card" data-id="' + esc(d.id) + '">' +
+      '<div class="thumb">' + photo(d) +
+      '<span class="badge ' + (booked ? "no" : "yes") + '">' + label + "</span>" +
+      (d.model_url ? '<span class="tag360">360°</span>' : "") +
+      "</div>" +
+      '<div class="info"><small>' + esc(d.category) + " · Size " + esc(d.size) + "</small>" +
+      "<h3>" + esc(d.name) + "</h3>" +
+      '<p class="price">Rs ' + fmt(d.price_per_day_pkr) + " <span>/ day</span></p></div></article>";
   }).join("") : '<p class="msg">No dresses match. Try another date or category.</p>';
   $("moreWrap").style.display = list.length > limit ? "block" : "none";
 }
@@ -450,50 +507,74 @@ function render() {
 function refresh() { limit = PAGE; render(); }
 
 function openDress(id) {
-  cur = dresses.find(d => d.id === id); if (!cur) return;
+  cur = dresses.filter(function (d) { return d.id === id; })[0]; if (!cur) return;
   selDate = (filterDate && !cur.booked.has(filterDate)) ? filterDate : null;
-  const n = selDate ? new Date(selDate + "T00:00") : new Date();
+  var n = selDate ? new Date(selDate + "T00:00") : new Date();
   calMonth = new Date(n.getFullYear(), n.getMonth(), 1);
   $("viewer").innerHTML = cur.model_url
-    ? `<model-viewer src="${esc(cur.model_url)}" alt="${esc(cur.name)}" camera-controls auto-rotate shadow-intensity="1" touch-action="pan-y"></model-viewer><span class="hint">Drag to rotate 360°</span>`
-    : `${photo(cur)}<span class="hint">360° view coming soon</span>`;
-  $("details").innerHTML = `<small>${esc(cur.category)}</small>
-    <h2>${esc(cur.name)}</h2>
-    <p class="desc">${esc(cur.description)}</p>
-    <div class="facts">
-      <div><span>Per Day</span><b>Rs ${fmt(cur.price_per_day_pkr)}</b></div>
-      <div><span>Deposit</span><b>Rs ${fmt(cur.deposit_pkr)}</b></div>
-      <div><span>Size / Colour</span><b>${esc(cur.size)} · ${esc(cur.color)}</b></div>
-    </div>
-    <div class="legend"><span class="lg g">Green = Available</span><span class="lg r">Red = Not available</span></div>
-    <div class="cal" id="cal"></div>
-    <p class="picked" id="picked"></p>
-    <a class="btn btn-wa" id="book" target="_blank" rel="noopener">Book on WhatsApp</a>`;
+    ? '<model-viewer src="' + esc(cur.model_url) + '" alt="' + esc(cur.name) + '" camera-controls auto-rotate shadow-intensity="1" touch-action="pan-y"></model-viewer><span class="hint">Drag to rotate 360°</span>'
+    : photo(cur) + '<span class="hint">360° view coming soon</span>';
+  $("details").innerHTML = "<small>" + esc(cur.category) + "</small>" +
+    "<h2>" + esc(cur.name) + "</h2>" +
+    '<p class="desc">' + esc(cur.description) + "</p>" +
+    '<div class="facts">' +
+    "<div><span>Per Day</span><b>Rs " + fmt(cur.price_per_day_pkr) + "</b></div>" +
+    "<div><span>Deposit</span><b>Rs " + fmt(cur.deposit_pkr) + "</b></div>" +
+    "<div><span>Size / Colour</span><b>" + esc(cur.size) + " · " + esc(cur.color) + "</b></div></div>" +
+    '<div class="legend"><span class="lg g">Green = Available</span><span class="lg r">Red = Not available</span></div>' +
+    '<div class="cal" id="cal"></div>' +
+    '<p class="picked" id="picked"></p>' +
+    '<a class="btn btn-wa" id="book" target="_blank" rel="noopener">Book on WhatsApp</a>';
   renderCal(); updateBook();
   $("modal").classList.add("open"); document.body.style.overflow = "hidden";
 }
 
 function renderCal() {
-  const y = calMonth.getFullYear(), m = calMonth.getMonth();
-  const first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
-  const today = new Date(); today.setHours(0, 0, 0, 0);
-  const atStart = y === today.getFullYear() && m === today.getMonth();
-  let h = `<div class="cal-head"><button id="prev" ${atStart ? "disabled" : ""}>‹</button>
-    <strong>${calMonth.toLocaleString("en", { month: "long", year: "numeric" })}</strong>
-    <button id="next">›</button></div><div class="cal-grid">` +
-    ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map(x => `<span class="dow">${x}</span>`).join("") +
-    "<span></span>".repeat(first);
-  for (let i = 1; i <= days; i++) {
-    const dt = new Date(y, m, i), k = key(dt), past = dt < today, booked = cur.booked.has(k);
-    const cls = past ? "past" : booked ? "booked" : "free";
-    h += `<button class="day ${cls} ${selDate === k ? "sel" : ""}" data-k="${k}" ${past || booked ? "disabled" : ""} title="${booked ? "Not available" : past ? "" : "Available"}">${i}</button>`;
+  var y = calMonth.getFullYear(), m = calMonth.getMonth();
+  var first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var atStart = y === today.getFullYear() && m === today.getMonth();
+  var h = '<div class="cal-head"><button id="prev" ' + (atStart ? "disabled" : "") + '>‹</button>' +
+    "<strong>" + calMonth.toLocaleString("en", { month: "long", year: "numeric" }) + "</strong>" +
+    '<button id="next">›</button></div><div class="cal-grid">' +
+    ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map(function (x) { return '<span class="dow">' + x + "</span>"; }).join("");
+  for (var k0 = 0; k0 < first; k0++) h += "<span></span>";
+  for (var i = 1; i <= days; i++) {
+    var dt = new Date(y, m, i), k = key(dt), past = dt < today, booked = cur.booked.has(k);
+    var cls = past ? "past" : booked ? "booked" : "free";
+    h += '<button class="day ' + cls + " " + (selDate === k ? "sel" : "") + '" data-k="' + k + '" ' + (past || booked ? "disabled" : "") + ' title="' + (booked ? "Not available" : past ? "" : "Available") + '">' + i + "</button>";
   }
   $("cal").innerHTML = h + "</div>";
-  $("prev").onclick = () => { calMonth.setMonth(calMonth.getMonth() - 1); renderCal(); };
-  $("next").onclick = () => { calMonth.setMonth(calMonth.getMonth() + 1); renderCal(); };
-  $("cal").querySelectorAll(".day.free").forEach(b => b.onclick = () => { selDate = b.dataset.k; renderCal(); updateBook(); });
+  $("prev").onclick = function () { calMonth.setMonth(calMonth.getMonth() - 1); renderCal(); };
+  $("next").onclick = function () { calMonth.setMonth(calMonth.getMonth() + 1); renderCal(); };
+  Array.prototype.forEach.call($("cal").querySelectorAll(".day.free"), function (b) {
+    b.onclick = function () { selDate = b.dataset.k; renderCal(); updateBook(); };
+  });
 }
 
 function updateBook() {
-  const nice = selDate ? niceDate(selDate) : "";
-  $("picked").innerHTML = selDate ? `Selected date:
+  var nice = selDate ? niceDate(selDate) : "";
+  $("picked").innerHTML = selDate ? "Selected date: <b>" + nice + "</b>" : "Tap a green date to choose your day.";
+  $("book").href = wa('Assalam o Alaikum! I would like to book "' + cur.name + '" (' + cur.id + ")" + (selDate ? " for " + nice : "") + ". Is it available?");
+}
+
+function closeModal() { $("modal").classList.remove("open"); document.body.style.overflow = ""; $("viewer").innerHTML = ""; }
+
+safe(function () {
+  $("grid").addEventListener("click", function (e) { var c = e.target.closest(".card"); if (c) openDress(c.dataset.id); });
+  $("strip").addEventListener("click", function (e) { var c = e.target.closest(".sc"); if (c) openDress(c.dataset.id); });
+  $("filters").addEventListener("click", function (e) { var c = e.target.closest(".chip"); if (c) { activeCat = c.dataset.cat; buildCats(); refresh(); } });
+  $("search").addEventListener("input", function (e) { query = e.target.value; refresh(); });
+  $("sort").addEventListener("change", function (e) { sortBy = e.target.value; refresh(); });
+  $("fDate").addEventListener("change", function (e) { filterDate = e.target.value; refresh(); });
+  $("status").addEventListener("click", function (e) { if (e.target.id === "clearDate") { filterDate = ""; $("fDate").value = ""; refresh(); } });
+  $("more").onclick = function () { limit += PAGE; render(); };
+  $("close").onclick = closeModal;
+  $("modal").addEventListener("click", function (e) { if (e.target.id === "modal") closeModal(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
+});
+
+load();
+</script>
+</body>
+</html>
