@@ -137,10 +137,18 @@ footer a:hover{color:var(--gold-l)}
 .modal{position:fixed;inset:0;background:rgba(25,18,16,.65);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
 .modal.open{display:flex}
 .sheet{background:var(--ivory);border-radius:20px;max-width:1000px;width:100%;max-height:92vh;overflow:auto;position:relative}
-.close{position:absolute;top:12px;right:14px;width:38px;height:38px;border-radius:50%;border:none;background:#fff;font-size:1.4rem;cursor:pointer;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.close{position:absolute;top:12px;right:14px;width:38px;height:38px;border-radius:50%;border:none;background:#fff;font-size:1.4rem;cursor:pointer;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .m-grid{display:grid;grid-template-columns:1fr 1fr}
-.viewer{background:linear-gradient(160deg,#F3EADB,#E6D6BC);min-height:500px;position:relative;display:flex;align-items:center;justify-content:center}
-.viewer model-viewer,.viewer img{width:100%;height:100%;min-height:500px;object-fit:cover}
+.viewer{background:linear-gradient(160deg,#F3EADB,#E6D6BC);min-height:500px;position:relative;display:flex;flex-direction:column}
+.viewer model-viewer{width:100%;height:100%;min-height:500px}
+.gal{position:relative;flex:1;display:flex;min-height:500px}
+.gal .main{width:100%;height:100%;min-height:500px;object-fit:cover;display:block}
+.gal .ph{min-height:500px}
+.gbtn{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:none;background:rgba(255,255,255,.88);font-size:1.5rem;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:2}
+.gprev{left:10px}.gnext{right:10px}
+.thumbs{display:flex;gap:6px;padding:8px;overflow-x:auto;background:rgba(255,255,255,.7);scrollbar-width:thin}
+.viewer .thumbs img{width:54px;height:70px;min-height:0;max-height:none;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid transparent;flex:0 0 auto;opacity:.75}
+.viewer .thumbs img.on{border-color:var(--gold);opacity:1}
 .hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:rgba(42,34,32,.88);color:#fff;padding:5px 12px;border-radius:20px;font-size:.74rem;white-space:nowrap}
 .details{padding:30px 28px}
 .details small{color:var(--gold);letter-spacing:2px;text-transform:uppercase;font-size:.72rem}
@@ -196,7 +204,9 @@ footer a:hover{color:var(--gold-l)}
   .gap{height:20px}
   .map-box iframe{height:260px}
   .m-grid{grid-template-columns:1fr}
-  .viewer,.viewer model-viewer,.viewer img{min-height:300px;max-height:340px}
+  .viewer{min-height:300px}
+  .viewer model-viewer{min-height:300px;max-height:340px}
+  .gal,.gal .main,.gal .ph{min-height:300px;max-height:340px}
   .details{padding:20px 16px}
   .details h2{font-size:1.45rem}
   .f-grid{grid-template-columns:1fr 1fr}
@@ -339,7 +349,7 @@ var CONFIG = {
 /* ============================== */
 
 var PAGE = 8;
-var dresses = [], activeCat = "All", query = "", sortBy = "", filterDate = "", limit = PAGE, cur = null, calMonth = null, selDate = null;
+var dresses = [], activeCat = "All", query = "", sortBy = "", filterDate = "", limit = PAGE, cur = null, calMonth = null, selDate = null, gi = 0, curImgs = [];
 function $(id) { return document.getElementById(id); }
 function safe(fn) { try { fn(); } catch (e) { console.error(e); } }
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
@@ -347,6 +357,8 @@ function num(v) { return Number(String(v).replace(/[^\d.]/g, "")) || 0; }
 function fmt(v) { return num(v).toLocaleString("en-PK"); }
 function key(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 function wa(msg) { return "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg); }
+/* several photos in one cell: D007.jpg;D007-2.jpg;D007-3.jpg */
+function images(d) { return String(d.image_url || "").split(/[;|\n]/).map(function (s) { return s.trim(); }).filter(Boolean); }
 
 /* ---------- page details first, so the top bar and links always work ---------- */
 safe(function () {
@@ -458,10 +470,10 @@ function buildCats() {
   }).join("");
 }
 
+var PH = '<div class="ph"><svg viewBox="0 0 64 64"><path d="M25 6h14l-3 10 9 11-4 4 9 27H14l9-27-4-4 9-11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Photo coming soon</span></div>';
 function photo(d) {
-  return d.image_url
-    ? '<img src="' + esc(d.image_url) + '" alt="' + esc(d.name) + '" loading="lazy">'
-    : '<div class="ph"><svg viewBox="0 0 64 64"><path d="M25 6h14l-3 10 9 11-4 4 9 27H14l9-27-4-4 9-11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Photo coming soon</span></div>';
+  var im = images(d);
+  return im.length ? '<img src="' + esc(im[0]) + '" alt="' + esc(d.name) + '" loading="lazy">' : PH;
 }
 
 function buildStrip() {
@@ -506,14 +518,32 @@ function render() {
 
 function refresh() { limit = PAGE; render(); }
 
+function showImg(i) {
+  if (!curImgs.length) return;
+  gi = (i + curImgs.length) % curImgs.length;
+  var m = $("mainImg"); if (m) m.src = curImgs[gi];
+  Array.prototype.forEach.call(document.querySelectorAll("#viewer .thumbs img"), function (t, n) {
+    t.classList.toggle("on", n === gi);
+  });
+}
+
 function openDress(id) {
   cur = dresses.filter(function (d) { return d.id === id; })[0]; if (!cur) return;
   selDate = (filterDate && !cur.booked.has(filterDate)) ? filterDate : null;
   var n = selDate ? new Date(selDate + "T00:00") : new Date();
   calMonth = new Date(n.getFullYear(), n.getMonth(), 1);
-  $("viewer").innerHTML = cur.model_url
-    ? '<model-viewer src="' + esc(cur.model_url) + '" alt="' + esc(cur.name) + '" camera-controls auto-rotate shadow-intensity="1" touch-action="pan-y"></model-viewer><span class="hint">Drag to rotate 360°</span>'
-    : photo(cur) + '<span class="hint">360° view coming soon</span>';
+  curImgs = images(cur); gi = 0;
+  if (cur.model_url) {
+    $("viewer").innerHTML = '<model-viewer src="' + esc(cur.model_url) + '" alt="' + esc(cur.name) + '" camera-controls auto-rotate shadow-intensity="1" touch-action="pan-y"></model-viewer><span class="hint">Drag to rotate 360°</span>';
+  } else if (curImgs.length) {
+    var many = curImgs.length > 1;
+    $("viewer").innerHTML = '<div class="gal"><img class="main" id="mainImg" src="' + esc(curImgs[0]) + '" alt="' + esc(cur.name) + '">' +
+      (many ? '<button class="gbtn gprev" aria-label="Previous photo">‹</button><button class="gbtn gnext" aria-label="Next photo">›</button>' : "") +
+      '<span class="hint">' + (many ? curImgs.length + " photos · 360° view coming soon" : "360° view coming soon") + "</span></div>" +
+      (many ? '<div class="thumbs">' + curImgs.map(function (u, k) { return '<img src="' + esc(u) + '" data-i="' + k + '" class="' + (k === 0 ? "on" : "") + '" alt="Photo ' + (k + 1) + '">'; }).join("") + "</div>" : "");
+  } else {
+    $("viewer").innerHTML = '<div class="gal">' + PH + '<span class="hint">360° view coming soon</span></div>';
+  }
   $("details").innerHTML = "<small>" + esc(cur.category) + "</small>" +
     "<h2>" + esc(cur.name) + "</h2>" +
     '<p class="desc">' + esc(cur.description) + "</p>" +
@@ -564,6 +594,12 @@ safe(function () {
   $("grid").addEventListener("click", function (e) { var c = e.target.closest(".card"); if (c) openDress(c.dataset.id); });
   $("strip").addEventListener("click", function (e) { var c = e.target.closest(".sc"); if (c) openDress(c.dataset.id); });
   $("filters").addEventListener("click", function (e) { var c = e.target.closest(".chip"); if (c) { activeCat = c.dataset.cat; buildCats(); refresh(); } });
+  $("viewer").addEventListener("click", function (e) {
+    var t = e.target;
+    if (t.closest(".gprev")) showImg(gi - 1);
+    else if (t.closest(".gnext")) showImg(gi + 1);
+    else if (t.matches(".thumbs img")) showImg(+t.dataset.i);
+  });
   $("search").addEventListener("input", function (e) { query = e.target.value; refresh(); });
   $("sort").addEventListener("change", function (e) { sortBy = e.target.value; refresh(); });
   $("fDate").addEventListener("change", function (e) { filterDate = e.target.value; refresh(); });
@@ -571,7 +607,13 @@ safe(function () {
   $("more").onclick = function () { limit += PAGE; render(); };
   $("close").onclick = closeModal;
   $("modal").addEventListener("click", function (e) { if (e.target.id === "modal") closeModal(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeModal();
+    if ($("modal").classList.contains("open") && curImgs.length > 1) {
+      if (e.key === "ArrowLeft") showImg(gi - 1);
+      if (e.key === "ArrowRight") showImg(gi + 1);
+    }
+  });
 });
 
 load();
