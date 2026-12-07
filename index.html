@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LUSHBYRNF | Bridal &amp; Formal Dress Rental in Lahore</title>
+<title>LUSH BY R&amp;F | Bridal &amp; Formal Dress Rental in Lahore</title>
 <meta name="description" content="Rent bridal, walima, mehndi and formal dresses in Lahore, DHA Phase 9. Check availability instantly and book on WhatsApp.">
 <link rel="icon" href="logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -164,8 +164,10 @@ footer li{list-style:none;margin-bottom:3px}
 .day.booked{background:var(--red);cursor:not-allowed}
 .day.past{background:#E7E1D0;color:#A9A58F;cursor:default}
 .day.sel{outline:3px solid var(--gold);outline-offset:1px}
-.legend{display:flex;gap:14px;font-size:.78rem;color:var(--muted);margin-bottom:12px}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend{display:flex;gap:8px;margin-bottom:8px}
+.lg{padding:4px 12px;border-radius:20px;font-size:.78rem;font-weight:500;color:#fff}
+.lg.g{background:var(--green)}
+.lg.r{background:var(--red)}
 .picked{font-size:.88rem;margin-bottom:10px;color:var(--char)}
 
 @media(max-width:900px){
@@ -209,7 +211,7 @@ footer li{list-style:none;margin-bottom:3px}
 
 <header>
   <div class="wrap nav">
-    <a href="#" class="logo" id="logo">LUSHBYRNF</a>
+    <a href="#" class="logo" id="logo">LUSH BY R&amp;F</a>
     <nav class="menu">
       <a href="#collection">Collection</a>
       <a href="#how">How It Works</a>
@@ -258,12 +260,12 @@ footer li{list-style:none;margin-bottom:3px}
     <h3 class="mini-title">How It Works</h3>
     <div class="mini">
       <div><b>1</b><h4>Choose</h4><p>Pick your favourite outfit</p></div>
-      <div><b>2</b><h4>Check Dates</h4><p>Green is free, red is booked</p></div>
+      <div><b>2</b><h4>Check Dates</h4><p>Green: available. Red: not available</p></div>
       <div><b>3</b><h4>Book</h4><p>Confirm on WhatsApp</p></div>
       <div><b>4</b><h4>Wear &amp; Return</h4><p>Enjoy your big day</p></div>
     </div>
     <div class="gap"></div>
-    <h3 class="mini-title" id="why">Why LUSHBYRNF</h3>
+    <h3 class="mini-title" id="why">Why LUSH BY R&amp;F</h3>
     <div class="mini">
       <div><i>💎</i><h4>Luxury for Less</h4><p>Designer looks at a fraction of the price</p></div>
       <div><i>🗓️</i><h4>Live Calendar</h4><p>No double bookings</p></div>
@@ -279,7 +281,7 @@ footer li{list-style:none;margin-bottom:3px}
     <div class="faq">
       <details><summary>How do I book a dress?</summary><p>Open any dress, pick a green date on its calendar and tap "Book on WhatsApp". Your message is pre-filled, so just press send.</p></details>
       <details><summary>Can the size of a dress be customised?</summary><p>Yes, dress sizes can be customised to fit you. Message us on WhatsApp or visit our studio, and we'll take care of it.</p></details>
-      <details><summary>How do I know if a dress is free on my date?</summary><p>Every dress has a live calendar: green days are available and red days are booked. You can also pick your event date above the collection to see only the dresses that are free.</p></details>
+      <details><summary>How do I know if a dress is free on my date?</summary><p>Every dress has a live calendar: green days are available and red days are not available. You can also pick your event date above the collection to see only the dresses that are free.</p></details>
       <details><summary>What is the deposit?</summary><p>The deposit for each dress is shown on its page, next to the daily rental price.</p></details>
       <details><summary>Can I visit the studio?</summary><p>Yes. Our studio address and opening hours are listed below. You can also message us on WhatsApp first.</p></details>
     </div>
@@ -290,7 +292,7 @@ footer li{list-style:none;margin-bottom:3px}
   <div class="wrap">
     <div class="sec-title"><small>Find Us</small><h2>Visit Our Studio</h2></div>
     <div class="map-box">
-      <iframe id="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="LUSHBYRNF location map"></iframe>
+      <iframe id="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="LUSH BY R&amp;F location map"></iframe>
       <div class="map-bar">
         <p id="mapAddr"></p>
         <a class="btn btn-primary" id="dirBtn" href="#" target="_blank" rel="noopener">Get Directions</a>
@@ -302,11 +304,11 @@ footer li{list-style:none;margin-bottom:3px}
 <footer>
   <div class="wrap">
     <div class="f-grid">
-      <div><h4>LUSHBYRNF</h4><p>Bridal &amp; formal dress rentals in Lahore.</p><p style="margin-top:8px"><a id="insta" href="#" target="_blank" rel="noopener"><b>Instagram →</b></a></p></div>
+      <div><h4>LUSH BY R&amp;F</h4><p>Bridal &amp; formal dress rentals in Lahore.</p><p style="margin-top:8px"><a id="insta" href="#" target="_blank" rel="noopener"><b>Instagram →</b></a></p></div>
       <div><h4>Opening Hours</h4><p id="hours"></p></div>
       <div><h4>Contact</h4><p id="addr"></p><p style="margin-top:6px" id="contact"></p></div>
     </div>
-    <div class="copy">© <span id="yr"></span> LUSHBYRNF. All rights reserved.</div>
+    <div class="copy">© <span id="yr"></span> LUSH BY R&amp;F. All rights reserved.</div>
   </div>
 </footer>
 
@@ -326,13 +328,13 @@ footer li{list-style:none;margin-bottom:3px}
 /* ===== EDIT THESE DETAILS ===== */
 const CONFIG = {
   sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTA1V9TRLkmFiEtTU3bP-X-oK6eMtoljadYZ_hLB1ryjyy8hJyc3fWJcqB3DFS4hqKQO6lP7VLtUE7z/pub?output=csv",
-  brand: "LUSHBYRNF",
+  brand: "LUSH BY R&F",
   logoImage: "logo.jpg",
   heroImage: "hero.jpg",
   whatsapp: "923257994322",
   phone: "+92 325 7994322",
   address: "510-C, DHA Phase 9 Town, Lahore",
-    mapQuery: "31.439544, 74.434867",
+  mapQuery: "",
   hours: "Monday to Saturday: 9am to 10pm<br>Sunday: 12pm to 8pm",
   instagram: "https://www.instagram.com/lushbyrnf/"
 };
@@ -431,7 +433,7 @@ function render() {
     : "";
   $("grid").innerHTML = list.length ? list.slice(0, limit).map(d => {
     const booked = d.booked.has(showDate);
-    const label = filterDate ? (booked ? "Booked" : "Free on your date") : (booked ? "Booked today" : "Available today");
+    const label = filterDate ? (booked ? "Not available" : "Available") : (booked ? "Not available today" : "Available today");
     return `<article class="card" data-id="${esc(d.id)}">
       <div class="thumb">${photo(d)}
         <span class="badge ${booked ? "no" : "yes"}">${label}</span>
@@ -463,8 +465,8 @@ function openDress(id) {
       <div><span>Deposit</span><b>Rs ${fmt(cur.deposit_pkr)}</b></div>
       <div><span>Size / Colour</span><b>${esc(cur.size)} · ${esc(cur.color)}</b></div>
     </div>
+    <div class="legend"><span class="lg g">Green = Available</span><span class="lg r">Red = Not available</span></div>
     <div class="cal" id="cal"></div>
-    <div class="legend"><span><i style="background:var(--green)"></i>Available</span><span><i style="background:var(--red)"></i>Booked</span></div>
     <p class="picked" id="picked"></p>
     <a class="btn btn-wa" id="book" target="_blank" rel="noopener">Book on WhatsApp</a>`;
   renderCal(); updateBook();
@@ -484,7 +486,7 @@ function renderCal() {
   for (let i = 1; i <= days; i++) {
     const dt = new Date(y, m, i), k = key(dt), past = dt < today, booked = cur.booked.has(k);
     const cls = past ? "past" : booked ? "booked" : "free";
-    h += `<button class="day ${cls} ${selDate === k ? "sel" : ""}" data-k="${k}" ${past || booked ? "disabled" : ""} title="${booked ? "Booked" : past ? "" : "Available"}">${i}</button>`;
+    h += `<button class="day ${cls} ${selDate === k ? "sel" : ""}" data-k="${k}" ${past || booked ? "disabled" : ""} title="${booked ? "Not available" : past ? "" : "Available"}">${i}</button>`;
   }
   $("cal").innerHTML = h + "</div>";
   $("prev").onclick = () => { calMonth.setMonth(calMonth.getMonth() - 1); renderCal(); };
@@ -494,57 +496,4 @@ function renderCal() {
 
 function updateBook() {
   const nice = selDate ? niceDate(selDate) : "";
-  $("picked").innerHTML = selDate ? `Selected date: <b>${nice}</b>` : "Tap a green date to choose your day.";
-  $("book").href = wa(`Assalam o Alaikum! I would like to book "${cur.name}" (${cur.id})${selDate ? " for " + nice : ""}. Is it available?`);
-}
-
-function closeModal() { $("modal").classList.remove("open"); document.body.style.overflow = ""; $("viewer").innerHTML = ""; }
-
-$("grid").addEventListener("click", e => { const c = e.target.closest(".card"); if (c) openDress(c.dataset.id); });
-$("strip").addEventListener("click", e => { const c = e.target.closest(".sc"); if (c) openDress(c.dataset.id); });
-$("filters").addEventListener("click", e => { const c = e.target.closest(".chip"); if (c) { activeCat = c.dataset.cat; buildCats(); refresh(); } });
-$("search").addEventListener("input", e => { query = e.target.value; refresh(); });
-$("sort").addEventListener("change", e => { sortBy = e.target.value; refresh(); });
-$("fDate").addEventListener("change", e => { filterDate = e.target.value; refresh(); });
-$("status").addEventListener("click", e => { if (e.target.id === "clearDate") { filterDate = ""; $("fDate").value = ""; refresh(); } });
-$("more").onclick = () => { limit += PAGE; render(); };
-$("close").onclick = closeModal;
-$("modal").addEventListener("click", e => { if (e.target.id === "modal") closeModal(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
-
-/* page details from CONFIG */
-const tickerItems = [
-  "📍 " + esc(CONFIG.address),
-  "📞 " + esc(CONFIG.phone),
-  "💬 WhatsApp: " + esc(CONFIG.phone),
-  "🕘 " + CONFIG.hours.replace(/<br>/g, " · ")
-];
-const tickerHtml = tickerItems.map(t => `<span>${t}</span>`).join("");
-$("tickerTrack").innerHTML = tickerHtml + tickerHtml + tickerHtml + tickerHtml;
-
-if (CONFIG.logoImage) $("logo").innerHTML = `<img src="${esc(CONFIG.logoImage)}" alt="${esc(CONFIG.brand)}" onerror="this.remove()"><span>${esc(CONFIG.brand)}</span>`;
-if (CONFIG.heroImage) {
-  const im = new Image();
-  im.onload = () => {
-    const h = $("hero");
-    h.style.backgroundImage = `linear-gradient(rgba(34,26,24,.6),rgba(34,26,24,.85)),url("${CONFIG.heroImage}")`;
-    h.style.backgroundSize = "cover"; h.style.backgroundPosition = "center";
-    $("heroArt").style.display = "none";
-  };
-  im.src = CONFIG.heroImage;
-}
-const hello = wa("Assalam o Alaikum! I would like to know more about your dress rentals.");
-["waTop", "waFab"].forEach(id => $(id).href = hello);
-$("map").src = "https://www.google.com/maps?q=" + encodeURIComponent(CONFIG.mapQuery || CONFIG.address) + "&z=17&output=embed";
-$("dirBtn").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.mapQuery || CONFIG.address);
-$("mapAddr").textContent = CONFIG.address;
-$("insta").href = CONFIG.instagram;
-$("addr").innerHTML = esc(CONFIG.address);
-$("hours").innerHTML = CONFIG.hours;
-$("contact").innerHTML = `Phone / WhatsApp:<br><a href="tel:${esc(CONFIG.phone.replace(/\s/g, ""))}">${esc(CONFIG.phone)}</a>`;
-$("yr").textContent = new Date().getFullYear();
-$("fDate").min = key(new Date());
-load();
-</script>
-</body>
-</html>
+  $("picked").innerHTML = selDate ? `Selected date:
