@@ -359,6 +359,8 @@ function key(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padSta
 function wa(msg) { return "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg); }
 /* several photos in one cell: D007.jpg;D007-2.jpg;D007-3.jpg */
 function images(d) { return String(d.image_url || "").split(/[;|\n]/).map(function (s) { return s.trim(); }).filter(Boolean); }
+/* several sections in one cell: Nikah;Walima */
+function cats(d) { return String(d.category || "").split(/[;|\n]/).map(function (s) { return s.trim(); }).filter(Boolean); }
 
 /* ---------- page details first, so the top bar and links always work ---------- */
 safe(function () {
@@ -464,7 +466,7 @@ function load() {
 
 function buildCats() {
   var list = [];
-  dresses.forEach(function (d) { if (d.category && list.indexOf(d.category) < 0) list.push(d.category); });
+  dresses.forEach(function (d) { cats(d).forEach(function (c) { if (list.indexOf(c) < 0) list.push(c); }); });
   $("filters").innerHTML = ["All"].concat(list).map(function (c) {
     return '<button class="chip ' + (c === activeCat ? "active" : "") + '" data-cat="' + esc(c) + '">' + esc(c) + "</button>";
   }).join("");
@@ -491,7 +493,7 @@ function niceDate(k) {
 function render() {
   var q = query.toLowerCase();
   var list = dresses.filter(function (d) {
-    return (activeCat === "All" || d.category === activeCat) &&
+    return (activeCat === "All" || cats(d).indexOf(activeCat) > -1) &&
       (!filterDate || !d.booked.has(filterDate)) &&
       [d.name, d.color, d.category, d.description].join(" ").toLowerCase().indexOf(q) > -1;
   });
@@ -504,12 +506,13 @@ function render() {
   $("grid").innerHTML = list.length ? list.slice(0, limit).map(function (d) {
     var booked = d.booked.has(showDate);
     var label = filterDate ? (booked ? "Not available" : "Available") : (booked ? "Not available today" : "Available today");
+    var shownCat = (activeCat !== "All" && cats(d).indexOf(activeCat) > -1) ? activeCat : (cats(d)[0] || "");
     return '<article class="card" data-id="' + esc(d.id) + '">' +
       '<div class="thumb">' + photo(d) +
       '<span class="badge ' + (booked ? "no" : "yes") + '">' + label + "</span>" +
       (d.model_url ? '<span class="tag360">360°</span>' : "") +
       "</div>" +
-      '<div class="info"><small>' + esc(d.category) + " · Size " + esc(d.size) + "</small>" +
+      '<div class="info"><small>' + esc(shownCat) + " · Size " + esc(d.size) + "</small>" +
       "<h3>" + esc(d.name) + "</h3>" +
       '<p class="price">Rs ' + fmt(d.price_per_day_pkr) + " <span>/ day</span></p></div></article>";
   }).join("") : '<p class="msg">No dresses match. Try another date or category.</p>';
@@ -544,7 +547,7 @@ function openDress(id) {
   } else {
     $("viewer").innerHTML = '<div class="gal">' + PH + '<span class="hint">360° view coming soon</span></div>';
   }
-  $("details").innerHTML = "<small>" + esc(cur.category) + "</small>" +
+  $("details").innerHTML = "<small>" + esc(cats(cur).join(" / ")) + "</small>" +
     "<h2>" + esc(cur.name) + "</h2>" +
     '<p class="desc">' + esc(cur.description) + "</p>" +
     '<div class="facts">' +
